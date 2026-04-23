@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariful Islam Antu — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b12;
+  --bg2:#0d1117;
+  --surface:#111827;
+  --surface2:#1a2236;
+  --border:#1e2d45;
+  --accent:#00e5ff;
+  --accent2:#7b61ff;
+  --gold:#f5c542;
+  --text:#e8edf5;
+  --text2:#8b9ab5;
+  --text3:#4a5568;
+  --white:#ffffff;
+  --grad: linear-gradient(135deg, #00e5ff, #7b61ff);
+}
+html{scroll-behavior:smooth;cursor:none}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ── CURSOR ── */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--accent);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s ease, width .2s, height .2s, background .2s;
+  mix-blend-mode:screen;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(0,229,255,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .18s ease, width .25s, height .25s;
+}
+body:has(a:hover) #cursor{width:20px;height:20px;background:var(--accent2)}
+body:has(a:hover) #cursor-ring{width:48px;height:48px;border-color:rgba(123,97,255,.5)}
+body:has(button:hover) #cursor{width:20px;height:20px;background:var(--gold)}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .3s, backdrop-filter .3s, padding .3s;
+}
+nav.scrolled{
+  background:rgba(8,11,18,.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  padding:14px 60px;
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:20px;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-.02em;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--text2);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--accent);transition:width .3s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:9px 22px;border:1px solid var(--accent);
+  color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;text-decoration:none;
+  border-radius:2px;transition:background .2s,color .2s;
+}
+.nav-cta:hover{background:var(--accent);color:var(--bg)}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 60px 80px;position:relative;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;
+  width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:2;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(0,229,255,.2);
+  background:rgba(0,229,255,.05);padding:6px 14px;border-radius:2px;
+  margin-bottom:28px;
+}
+.hero-tag span{
+  width:6px;height:6px;background:var(--accent);border-radius:50%;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-name{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(52px,7vw,86px);line-height:.95;
+  letter-spacing:-.03em;color:var(--white);margin-bottom:16px;
+}
+.hero-name .accent-line{
+  display:block;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-role{
+  font-size:18px;font-weight:300;color:var(--text2);margin-bottom:36px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-role::before{content:'';width:32px;height:1px;background:var(--accent);flex-shrink:0}
+.hero-desc{
+  font-size:15.5px;color:var(--text2);max-width:520px;line-height:1.8;margin-bottom:48px;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 32px;background:var(--accent);color:var(--bg);
+  font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  border:none;border-radius:2px;text-decoration:none;
+  transition:transform .2s,box-shadow .2s;display:inline-block;
+  box-shadow:0 0 30px rgba(0,229,255,.2);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,229,255,.35)}
+.btn-outline{
+  padding:14px 32px;border:1px solid var(--border);color:var(--text);
+  font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;
+  transition:border-color .2s,color .2s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  display:flex;gap:36px;margin-top:56px;padding-top:36px;
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:32px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:11px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* Hero photo */
+.hero-photo-wrap{
+  position:relative;display:flex;justify-content:center;
+}
+.hero-photo-frame{
+  position:relative;width:360px;height:420px;
+}
+.hero-photo-frame::before{
+  content:'';position:absolute;inset:-2px;
+  background:var(--grad);border-radius:4px;z-index:0;
+  opacity:.6;filter:blur(20px);
+}
+.hero-photo-frame::after{
+  content:'';position:absolute;top:16px;right:-16px;
+  width:100%;height:100%;
+  border:2px solid rgba(0,229,255,.25);border-radius:4px;z-index:0;
+}
+.hero-photo-frame img{
+  position:relative;z-index:1;width:100%;height:100%;
+  object-fit:cover;object-position:top center;border-radius:4px;
+  filter:grayscale(15%) contrast(1.05);
+}
+.hero-photo-badge{
+  position:absolute;bottom:-20px;left:-20px;z-index:2;
+  background:var(--surface);border:1px solid var(--border);
+  padding:16px 20px;border-radius:4px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.badge-title{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.badge-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent)}
+
+/* BG grid lines */
+.hero-bg-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;top:20%;left:60%;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(123,97,255,.12),transparent 70%);
+  pointer-events:none;
+}
+
+/* ── ABOUT ── */
+#about{padding:120px 60px;background:var(--bg2);position:relative}
+.section-tag{
+  font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;display:block;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);
+  font-weight:800;letter-spacing:-.02em;color:var(--white);margin-bottom:16px;
+  line-height:1.1;
+}
+.section-title span{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.about-text p{font-size:15.5px;color:var(--text2);line-height:1.85;margin-bottom:20px}
+.about-highlights{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.highlight-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;transition:border-color .2s,transform .2s;
+}
+.highlight-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.hi-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:15px;
+}
+.hi-label{font-size:13px;color:var(--text2)}
+.hi-val{font-size:13px;font-weight:600;color:var(--text);margin-left:auto}
+.about-image-side{display:flex;flex-direction:column;gap:24px}
+.about-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+}
+.about-card-title{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;
+}
+
+/* ── SKILLS ── */
+#skills{padding:120px 60px;background:var(--bg);position:relative}
+.skills-container{max-width:1200px;margin:0 auto}
+.skills-intro{text-align:center;margin-bottom:70px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+  transition:border-color .3s, transform .3s, box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad);opacity:0;transition:opacity .3s;border-radius:8px;
+}
+.skill-card:hover{
+  border-color:var(--accent);transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,229,255,.1);
+}
+.skill-card:hover::before{opacity:.04}
+.skill-icon{font-size:28px;margin-bottom:14px;display:block}
+.skill-name{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  color:var(--white);margin-bottom:8px;
+}
+.skill-desc{font-size:12.5px;color:var(--text3);line-height:1.6;margin-bottom:18px}
+.skill-bar-wrap{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.skill-bar{
+  height:100%;border-radius:2px;
+  background:var(--grad);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1s cubic-bezier(.22,1,.36,1);
+}
+.skill-bar.animated{transform:scaleX(1)}
+
+/* ── PROJECTS ── */
+#projects{padding:120px 60px;background:var(--bg2)}
+.projects-container{max-width:1200px;margin:0 auto}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+  display:flex;flex-direction:column;
+}
+.project-card:hover{
+  transform:translateY(-6px);border-color:var(--accent);
+  box-shadow:0 24px 60px rgba(0,229,255,.1);
+}
+.project-thumb{
+  height:180px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.project-thumb-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+}
+.project-body{padding:24px;flex:1;display:flex;flex-direction:column}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.project-tag{
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border-radius:2px;
+}
+.tag-html{background:rgba(245,101,31,.1);color:#f5651f;border:1px solid rgba(245,101,31,.2)}
+.tag-css{background:rgba(38,77,228,.1);color:#4d8ef7;border:1px solid rgba(38,77,228,.2)}
+.tag-js{background:rgba(245,197,42,.1);color:#f5c52a;border:1px solid rgba(245,197,42,.2)}
+.tag-git{background:rgba(240,81,51,.1);color:#f05133;border:1px solid rgba(240,81,51,.2)}
+.project-title{
+  font-family:'Syne',sans-serif;font-size:17px;font-weight:700;
+  color:var(--white);margin-bottom:10px;
+}
+.project-desc{font-size:13px;color:var(--text2);line-height:1.7;flex:1}
+.project-footer{
+  display:flex;gap:12px;margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--border);
+}
+.proj-link{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;
+  display:flex;align-items:center;gap:5px;transition:gap .2s;
+}
+.proj-link:hover{gap:9px}
+
+/* ── CONTACT ── */
+#contact{padding:120px 60px;background:var(--bg);position:relative;overflow:hidden}
+.contact-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,229,255,.06),transparent 70%);
+  pointer-events:none;
+}
+.contact-container{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.contact-links{
+  display:flex;justify-content:center;gap:16px;margin-top:48px;flex-wrap:wrap;
+}
+.contact-link{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;background:var(--surface);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;border-radius:4px;
+  font-size:13px;font-weight:500;
+  transition:border-color .2s,color .2s,transform .2s,box-shadow .2s;
+}
+.contact-link:hover{
+  border-color:var(--accent);color:var(--accent);
+  transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,255,.1);
+}
+.contact-link svg{width:16px;height:16px}
+.contact-big{
+  font-family:'Syne',sans-serif;font-size:clamp(40px,6vw,72px);
+  font-weight:800;letter-spacing:-.03em;color:var(--white);
+  margin:20px 0;line-height:1;
+}
+.contact-big span{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.contact-sub{font-size:16px;color:var(--text2);max-width:500px;margin:0 auto 40px;line-height:1.7}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:30px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:12.5px;color:var(--text3)}
+.footer-made{font-size:12px;color:var(--text3)}
+.footer-made span{color:var(--accent)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  #home,#about,#skills,#projects,#contact{padding:80px 24px}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-photo-wrap{display:none}
+  .hero-stats{justify-content:center}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .projects-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">AIA.</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag"><span></span> Available for Work</div>
+      <h1 class="hero-name">
+        Ariful<br>Islam
+        <span class="accent-line">Antu.</span>
+      </h1>
+      <p class="hero-role">Frontend Developer</p>
+      <p class="hero-desc">
+        Crafting pixel-perfect, responsive web experiences with HTML5, CSS3 & JavaScript. 
+        Turning ideas into clean, functional interfaces that users love.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Courses</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Dedication</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+    <img src="./image/ariful1.png" alt="ariful-islam-antu-photo">
+       <div class="hero-photo-badge">
+          <div class="badge-title">Based in</div>
+          <div class="badge-val">Dhaka 🇧🇩</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">Passionate about<br><span>building the web</span></h2>
+      <p>I'm a motivated Frontend Developer from Dhaka, Bangladesh. With a strong foundation in HTML5, CSS3, and JavaScript, I focus on creating responsive, user-friendly websites that deliver excellent experiences across all devices.</p>
+      <p>I believe great code is not just functional — it's clean, readable, and thoughtfully structured. I'm eager to grow, collaborate, and take on new challenges in a professional environment.</p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="hi-icon">📍</div>
+          <span class="hi-label">Location</span>
+          <span class="hi-val">Dhaka, Bangladesh</span>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">🎓</div>
+          <span class="hi-label">Education</span>
+          <span class="hi-val">BA (Hons) — Kabi Nazrul Govt. College</span>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">📧</div>
+          <span class="hi-label">Email</span>
+          <span class="hi-val">arifulislamantu1@gmail.com</span>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">💼</div>
+          <span class="hi-label">Status</span>
+          <span class="hi-val" style="color:var(--accent)">Open to Opportunities</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-side fade-up" style="transition-delay:.15s">
+      <div class="about-card">
+        <div class="about-card-title">⚡ Technical Training</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px;background:var(--bg);border-radius:4px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Web Design & Development</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px">Level-3 — ASSET Project (DIPTI)</div>
+          </div>
+          <div style="padding:12px;background:var(--bg);border-radius:4px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:600;color:var(--text)">Basic Freelancing Training</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px">Professional Development</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🌐 Languages</div>
+        <div style="display:flex;gap:16px">
+          <div style="flex:1;text-align:center;padding:16px;background:var(--bg);border-radius:4px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:6px">🇧🇩</div>
+            <div style="font-size:12px;font-weight:600;color:var(--text)">Bengali</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">Native</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:16px;background:var(--bg);border-radius:4px;border:1px solid var(--border)">
+            <div style="font-size:22px;margin-bottom:6px">🇬🇧</div>
+            <div style="font-size:12px;font-weight:600;color:var(--text)">English</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">Intermediate</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🤝 Soft Skills</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="padding:5px 12px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);color:var(--accent);border-radius:2px;font-size:11px;font-weight:600">Communication</span>
+          <span style="padding:5px 12px;background:rgba(123,97,255,.07);border:1px solid rgba(123,97,255,.2);color:#9d87ff;border-radius:2px;font-size:11px;font-weight:600">Time Management</span>
+          <span style="padding:5px 12px;background:rgba(245,197,42,.07);border:1px solid rgba(245,197,42,.2);color:var(--gold);border-radius:2px;font-size:11px;font-weight:600">Adaptability</span>
+          <span style="padding:5px 12px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);color:var(--accent);border-radius:2px;font-size:11px;font-weight:600">Problem Solving</span>
+          <span style="padding:5px 12px;background:rgba(123,97,255,.07);border:1px solid rgba(123,97,255,.2);color:#9d87ff;border-radius:2px;font-size:11px;font-weight:600">Teamwork</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-container">
+    <div class="skills-intro fade-up">
+      <span class="section-tag">What I Work With</span>
+      <h2 class="section-title">Technical <span>Skills</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up" style="transition-delay:.05s">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-desc">Semantic markup, accessibility best practices, SEO-friendly structure</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="--w:0.92" data-width="0.92"></div></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:.1s">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">CSS3</div>
+        <div class="skill-desc">Flexbox, Grid, animations, custom properties, responsive design</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.88"></div></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:.15s">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">JavaScript ES6</div>
+        <div class="skill-desc">DOM manipulation, events, localStorage, modern syntax & patterns</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.72"></div></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:.2s">
+        <span class="skill-icon">📱</span>
+        <div class="skill-name">Responsive Design</div>
+        <div class="skill-desc">Mobile-first approach, fluid layouts, cross-browser compatibility</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.88"></div></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:.25s">
+        <span class="skill-icon">🔧</span>
+        <div class="skill-name">Git & GitHub</div>
+        <div class="skill-desc">Version control, branching, collaborative workflows</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.78"></div></div>
+      </div>
+      <div class="skill-card fade-up" style="transition-delay:.3s">
+        <span class="skill-icon">🖌️</span>
+        <div class="skill-name">UI/UX Principles</div>
+        <div class="skill-desc">Design thinking, visual hierarchy, user-centered development</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.70"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-container">
+    <div class="fade-up" style="text-align:center">
+      <span class="section-tag">What I've Built</span>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+    </div>
+    <div class="projects-grid">
+
+        <!-- 1. Portfolio -->
+        <div class="project-card fade-up" style="transition-delay:.05s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#0d1a2e,#0a2a1a)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">🧑‍💻</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:var(--accent);font-weight:600;text-transform:uppercase">Portfolio</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+              <span class="project-tag tag-git">6 commits</span>
+            </div>
+            <div class="project-title">Ariful Dev Portfolio</div>
+            <div class="project-desc">Personal developer portfolio website built with HTML5 and CSS3. Showcases projects, skills, and contact info with a clean, responsive layout.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/ariful-dev-portfolio-code" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. G3 Architects -->
+        <div class="project-card fade-up" style="transition-delay:.10s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#1a1500,#2a1e00)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">🏛️</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:var(--gold);font-weight:600;text-transform:uppercase">Business</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+              <span class="project-tag tag-git">10 commits</span>
+            </div>
+            <div class="project-title">G3 Architects Website</div>
+            <div class="project-desc">Professional architecture firm website with structured pages for services, portfolio, and contact. Elegant layout with visual hierarchy and responsive design.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/g3-architects-website" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Influencer Gear -->
+        <div class="project-card fade-up" style="transition-delay:.15s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#1a0a2e,#0d0a2a)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">🛍️</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:#9d87ff;font-weight:600;text-transform:uppercase">E-Commerce</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+              <span class="project-tag tag-git">9 commits</span>
+            </div>
+            <div class="project-title">Influencer Gear Website</div>
+            <div class="project-desc">Modern product website for content creators and influencer. Features product showcases, brand logos, and a compelling responsive layout built from scratch.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/influencer-gear-website" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. TechWave -->
+        <div class="project-card fade-up" style="transition-delay:.20s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#001a2e,#002a1a)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">🌊</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:var(--accent);font-weight:600;text-transform:uppercase">Tech</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+              <span class="project-tag tag-git">7 commits</span>
+            </div>
+            <div class="project-title">TechWave</div>
+            <div class="project-desc">Tech-themed website with a modern wave-inspired visual design. Clean semantic HTML structure styled with CSS for a bold and engaging user experience.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/B13-A02-TechWave-Ariful" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Fitness Website -->
+        <div class="project-card fade-up" style="transition-delay:.25s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#1a0800,#2a1200)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">💪</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:#ff6b35;font-weight:600;text-transform:uppercase">Fitness</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+              <span class="project-tag tag-git">10 commits</span>
+            </div>
+            <div class="project-title">Fitness Website</div>
+            <div class="project-desc">Dynamic gym and fitness website with strong visual impact. Heavy CSS styling, energetic color scheme, responsive layout, and motivational content sections.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/fitness-website-ariful" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Knowledge Vault -->
+        <div class="project-card fade-up" style="transition-delay:.30s">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#001a1a,#00261a)">
+            <div class="project-thumb-inner" style="flex-direction:column;gap:8px">
+              <span style="font-size:40px">📚</span>
+              <span style="font-size:10px;letter-spacing:.15em;color:#00d4aa;font-weight:600;text-transform:uppercase">Education</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag tag-html">HTML</span>
+              <span class="project-tag tag-css">CSS</span>
+            </div>
+            <div class="project-title">Knowledge Vault</div>
+            <div class="project-desc">Educational resource hub with a clean, well-structured informational layout. Designed to present knowledge and learning content in an accessible, organized way.</div>
+            <div class="project-footer">
+              <a href="https://github.com/arifulislamantu1/B13-A01-Knowledge-Vault-Ariful" target="_blank" class="proj-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+      
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-container fade-up">
+    <span class="section-tag" style="display:block;text-align:center">Get In Touch</span>
+    <h2 class="contact-big">Let's Work<br><span>Together.</span></h2>
+    <p class="contact-sub">
+      I'm currently open to internship and entry-level frontend developer roles.
+      Have a project in mind? Let's build something great.
+    </p>
+    <a href="mailto:arifulislamantu1@gmail.com" class="btn-primary" style="display:inline-block;margin-bottom:16px">
+      Send Me a Message
+    </a>
+    <div class="contact-links">
+      <a href="mailto:arifulislamantu1@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a href="https://github.com/arifulislamantu1" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://bd.linkedin.com/in/ariful-islam-antu" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+8801868044099" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +880 186-8044099
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Ariful Islam Antu. All rights reserved.</div>
+  <div class="footer-made">Dhaka, Bangladesh — <span>Available for hire</span></div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+(function animRing(){
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+// Navbar scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Intersection Observer for fade-up
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:.15});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+// Skill bars
+const skillObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(bar=>{
+        const w = bar.dataset.width || 0.75;
+        bar.style.transform = `scaleX(${w})`;
+        bar.classList.add('animated');
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('#skills').forEach(el=>skillObs.observe(el));
+
+// Smooth active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(a=>{
+    a.style.color = a.getAttribute('href')==='#'+current ? 'var(--accent)' : '';
+  });
+});
+</script>
+
+</body>
+</html>
